@@ -274,9 +274,23 @@ paths:
                         minimum: 0
                         maximum: 99999999999.99
                         multipleOf: 0.01
+                      adjusted:
+                        description: '[Test only] The adjusted loss for the income source. The value must be between 0 and 99999999999.99 up to 2 decimal places. This field will only be returned for tax year 2026-27 and onwards.'
+                        type: number
+                        example: 30
+                        minimum: 0
+                        maximum: 99999999999.99
+                        multipleOf: 0.01
                     required:
                       - net
                       - taxable
+                  foreignTaxPaid:
+                    description: '[Test only] The amount of foreign tax paid in pounds sterling. The value must be between 0 and 99999999999.99 up to 2 decimal places. This field will only be returned for tax year 2026-27 onwards and is applicable only to foreign property.'
+                    type: number
+                    example: 30
+                    minimum: 0
+                    maximum: 99999999999.99
+                    multipleOf: 0.01
                   outstandingBusinessIncome:
                     description: Any other business income not included in other fields. The value must be between 0 and 99999999999.99 up to 2 decimal places. This field will only be returned for tax year 2025-26 and onwards.
                     type: number
@@ -292,9 +306,12 @@ paths:
                 Response for TY 2024-25 and before:
                   value:
                     $ref: ./examples/retrieveBiss/responseTY2425AndBefore.json
-                Response for TY 2025-26 onwards:
+                Response for TY 2025-26:
                   value:
                     $ref: ./examples/retrieveBiss/responseTY2526.json
+                Response for TY 2026-27 onwards:
+                  value:
+                    $ref: ./examples/retrieveBiss/responseTY2627Onwards.json
         '400':
           description: Bad request
           headers:
